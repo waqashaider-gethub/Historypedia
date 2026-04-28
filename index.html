@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Historypedia - History • Facts • Impact</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📜 Historypedia</h1>
+            <p>Search any object — discover its history, facts, and why it matters</p>
+        </div>
+
+        <div class="search-area">
+            <input type="text" id="objectInput" placeholder="e.g., telephone, paper, compass, bicycle..." autocomplete="off">
+            <button id="searchBtn">🔍 Discover</button>
+            <button id="randomBtn" class="random-btn">🎲 Surprise</button>
+        </div>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Searching Wikipedia...</p>
+        </div>
+
+        <div id="result" class="result-card hidden">
+            <h2>📖 <span id="objectName"></span></h2>
+            
+            <!-- Three Column Layout -->
+            <div class="three-columns">
+                <div class="column history-col">
+                    <div class="col-header">📜 History & Origin</div>
+                    <div class="col-content" id="historyText"></div>
+                </div>
+                <div class="column facts-col">
+                    <div class="col-header">✨ Interesting Facts</div>
+                    <div class="col-content" id="factsText"></div>
+                </div>
+                <div class="column impact-col">
+                    <div class="col-header">💡 Why It Matters</div>
+                    <div class="col-content" id="impactText"></div>
+                </div>
+            </div>
+
+            <div class="source-row">
+                <a id="wikiLink" href="#" target="_blank" class="wiki-link">📚 Read full article on Wikipedia →</a>
+            </div>
+            
+            <button id="speakBtn" class="speak-btn hidden">🔊 Read Aloud</button>
+        </div>
+
+        <div id="notFound" class="not-found hidden">
+            <p>❌ No historical article found for "<span id="searchedTerm"></span>"</p>
+            <p class="suggestion">Try: telephone, bicycle, compass, clock, paper, camera</p>
+        </div>
+
+        <div id="error" class="error hidden">
+            <p>⚠️ Connection error. Please check your internet.</p>
+        </div>
+
+        <div class="footer">
+            <p>🏛️ History • Facts • Impact — Every object has a story</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
